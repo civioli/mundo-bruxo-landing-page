@@ -1,0 +1,327 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Poppins:wght@300;400;500&display=swap');
+
+/* paleta de cores landing page */
+
+:root {
+    --cor-fundo-principal: #0b101a;
+    --cor-fundo-secundario: #131b2c;
+    --cor-dourado: #d4af37;
+    --cor-dourado-claro: #f3e5ab;
+    --cor-texto: #f5f5f5;
+    --cor-texto-secundario: #b8c1d1;
+}
+
+/* o asterisco serve para estilizar todos os elementos da página */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cinzel', serif;
+    background-color: var(--cor-fundo-principal);
+    color: var(--cor-texto);
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: var(--cor-texto);
+}
+
+ul {
+    list-style: none;
+}
+
+/* animação flutuante */
+@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+/* cabeçalho */
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 20px;
+    max-width: 1170px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.cabecalho .logo {
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+    color: var(--cor-dourado);
+}
+
+.cabecalho .logo .imagem {
+    border-radius: 50%;
+    border: 2px solid var(--cor-dourado);
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+    animation: flutuar 3s ease-in-out infinite;
+    width: 100px;
+    transition: transform 0.3s ease;
+}
+
+.cabecalho .logo:hover .imagem {
+    transform: scale(1.1);
+}
+
+.cabecalho .titulo {
+    margin-left: 12px;
+    font-size: 18px;
+    transition: 0.3s ease-in-out;
+    font-weight: 800;
+}
+
+.cabecalho .titulo:hover {
+    color: var(--cor-dourado-claro);
+}
+
+.cabecalho .menu {
+    display: flex;
+}
+
+.cabecalho .navegacao .menu .item {
+    margin: 10px;
+}
+
+.cabecalho .navegacao .menu .item a {
+    padding: 8px 18px;
+    transition: 0.3s ease-in-out;
+    border: 1px solid transparent;
+    border-radius: 50px;
+    color: var(--cor-texto);
+}
+
+.cabecalho .navegacao .menu .item a:hover {
+    background-color: var(--cor-dourado);
+    color: var(--cor-fundo-principal);
+}
+
+/* cabeçalho */
+
+
+/* castelo hogwarts */
+
+.conteudo-principal .castelohogwarts {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh;
+    min-height: 600px;
+    position: relative;
+}
+
+.castelohogwarts .titulo {
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--cor-dourado);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.85);
+    z-index: 1;
+}
+
+.conteudo-principal .castelohogwarts .imagem-castelo,
+.conteudo-principal .castelohogwarts .imagem-salao-principal,
+.conteudo-principal .castelohogwarts .imagem-expresso {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center 20%;
+    min-width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    filter: brightness(70%);
+}
+
+.conteudo-principal .castelohogwarts .imagem-castelo {
+    background-image: url('../imagens/CasteloHogwartsNoite.jpeg');
+}
+
+.conteudo-principal .castelohogwarts .imagem-salao-principal {
+    background-image: url('../imagens/SalaoPrincipal.jpeg');
+}
+
+.conteudo-principal .castelohogwarts .imagem-expresso {
+    background-image: url('../imagens/ExpressoHogwarts.jpeg');
+}
+
+.conteudo-principal .castelohogwarts .mostrar {
+    opacity: 1;
+}
+
+.conteudo-principal .castelohogwarts .seta {
+    background-image: url('../imagens/seta.png');
+    background-repeat: no-repeat;
+    background-size: 24px;
+    background-position: center;
+    background-color: rgba(11, 16, 26, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    z-index: 2;
+    text-indent: 100%;
+    overflow: hidden;
+    transition: 0.2s ease-in-out;
+}
+
+.conteudo-principal .castelohogwarts .seta:hover {
+    background-color: rgba(212, 175, 55, 0.25);
+    opacity: 0.9;
+}
+
+.conteudo-principal .castelohogwarts .seta.btn-voltar {
+    left: 20px;
+    transform: rotateY(180deg); /* Vira a seta para apontar para a esquerda */
+}
+
+.conteudo-principal .castelohogwarts .seta.btn-avancar {
+    right: 20px;
+}
+
+/* castelo hogwarts */
+
+
+/* quem somos */
+
+.quem-somos {
+    background-color: var(--cor-fundo-secundario);
+}
+
+.quem-somos .conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    gap: 40px;
+}
+
+.quem-somos .conteudo .informacoes {
+    width: 45%;
+}
+
+.quem-somos .conteudo .informacoes h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--cor-dourado);
+    text-transform: uppercase;
+}
+
+.quem-somos .conteudo .informacoes .texto {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+    font-weight: 300;
+    color: var(--cor-texto);
+}
+
+.quem-somos .conteudo .imagem {
+    width: 45%;
+    max-width: 400px;
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+@media (max-width: 1200px) {
+    .quem-somos .conteudo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .quem-somos .conteudo .informacoes,
+    .quem-somos .conteudo .imagem {
+        width: 100%;
+    }
+}
+
+/* quem somos */
+
+
+/* rodapé */
+
+.rodape {
+    background-color: var(--cor-fundo-principal);
+    padding: 50px 10% 30px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.rodape .navegacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.rodape .navegacao .logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.rodape .navegacao .logo .imagem {
+    width: 60px;
+    border-radius: 50%;
+    border: 2px solid var(--cor-dourado);
+}
+
+.rodape .navegacao .logo .titulo {
+    font-size: 20px;
+    color: var(--cor-dourado);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.rodape .redes-sociais {
+    display: flex;
+    gap: 15px;
+}
+
+.rodape .redes-sociais .rede-social {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--cor-dourado);
+    border-radius: 50%;
+    color: var(--cor-dourado);
+    font-size: 20px;
+    transition: 0.3s ease-in-out;
+}
+
+.rodape .redes-sociais .rede-social:hover {
+    background-color: var(--cor-dourado);
+    color: var(--cor-fundo-principal);
+}
+
+.rodape p {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    font-size: 14px;
+    color: var(--cor-texto);
+    opacity: 0.7;
+}
+
+/* rodapé */
